@@ -1,7 +1,6 @@
+import { useEffect, useState } from "react";
 import PackageCard from "../../components/PackagedCard";
-
-function BirthdayShootMenu() {
-  const packages = [
+const defaultPackages = [
     {
       category: "birthdayshoot",
       title: "Package 1",
@@ -119,6 +118,32 @@ function BirthdayShootMenu() {
     },
   ];
 
+function BirthdayShootMenu() {
+    const [packages ,setPackages] = useState(defaultPackages);
+  
+  const fetchbirthdayshootPackages = async () => {
+  try {
+    const res = await fetch(
+      `http://localhost:3001/api/menupackages?category=birthdayshoot`
+    );
+
+    if (!res.ok) {
+      throw new Error("Failed to fetch menu packages");
+    }
+
+    const data = await res.json();
+    console.log("Fetched birthdayshoot packages:", data);
+    return data;
+  } catch (error) {
+    console.error("Error fetching birthdayshoot packages:", error);
+    return []; // return empty array to avoid crashes
+  }
+};
+useEffect(() => {
+  fetchbirthdayshootPackages().then((data) => {
+    setPackages(data);
+  });
+}, []);
   return (
     <div className="bg-[#A2AF9B] relative overflow-hidden flex items-center justify-start md:justify-center">
       {/* DESKTOP VIEW */}

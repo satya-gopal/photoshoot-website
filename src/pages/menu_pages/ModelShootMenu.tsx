@@ -1,7 +1,6 @@
 import PackageCard from "../../components/PackagedCard";
-
-function ModelShootMenu() {
-  const packages = [
+import { useEffect, useState } from "react";
+  const defaultPackages = [
     {
       category: "modelshoot",
       title: "Package 1",
@@ -38,7 +37,31 @@ function ModelShootMenu() {
       complimentaryItems: [],
     },
   ];
+function ModelShootMenu() {
+  const [packages ,setPackages] = useState(defaultPackages);
+const fetchModelShootPackages = async () => {
+  try {
+    const res = await fetch(
+      `http://localhost:3001/api/menupackages?category=modelshoot`
+    );
 
+    if (!res.ok) {
+      throw new Error("Failed to fetch menu packages");
+    }
+
+    const data = await res.json();
+    console.log("Fetched modelshoot packages:", data);
+    return data;
+  } catch (error) {
+    console.error("Error fetching modelshoot packages:", error);
+    return []; // return empty array to avoid crashes
+  }
+};
+useEffect(() => {
+  fetchModelShootPackages().then((data) => {
+    setPackages(data);
+  });
+}, []);
   return (
     <div
       className=" bg-[#7e8778] relative overflow-hidden flex items-center justify-start md:justify-center"

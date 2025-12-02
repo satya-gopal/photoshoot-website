@@ -1,7 +1,6 @@
 import PackageCard from "../../components/PackagedCard";
-
-function MaternityShootMenu() {
-  const packages = [
+import { useEffect, useState } from "react";
+  const defaultPackages = [
     {
       category: "maternityshoot",
       title: "Package 1",
@@ -63,6 +62,33 @@ function MaternityShootMenu() {
       price: "19,499",
     },
   ];
+
+function MaternityShootMenu() {
+  const [packages ,setPackages] = useState(defaultPackages);
+const fetchMaternityShootPackages = async () => {
+  try {
+    const res = await fetch(
+      `http://localhost:3001/api/menupackages?category=maternityshoot`
+    );
+
+    if (!res.ok) {
+      throw new Error("Failed to fetch menu packages");
+    }
+
+    const data = await res.json();
+    console.log("Fetched maternityshoot packages:", data);
+    return data;
+  } catch (error) {
+    console.error("Error fetching maternityshoot packages:", error);
+    return []; // return empty array to avoid crashes
+  }
+};
+useEffect(() => {
+  fetchMaternityShootPackages().then((data) => {
+    setPackages(data);
+  });
+}, []);
+
 
   return (
     <div className="bg-[#A2AF9B] relative overflow-hidden flex items-center justify-start md:justify-center">

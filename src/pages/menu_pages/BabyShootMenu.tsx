@@ -1,7 +1,6 @@
+import { useEffect, useState } from "react";
 import PackageCard from "../../components/PackagedCard";
-
-function BabyShootMenu() {
-  const packages = [
+  const defaultPackages = [
     {
       category: "babyshoot",
       title: "Package 1",
@@ -88,6 +87,32 @@ function BabyShootMenu() {
       price: "34,499",
     },
   ];
+
+function BabyShootMenu() {
+  const [packages ,setPackages] = useState(defaultPackages);
+const fetchBabyShootPackages = async () => {
+  try {
+    const res = await fetch(
+      `http://localhost:3001/api/menupackages?category=babyshoot`
+    );
+
+    if (!res.ok) {
+      throw new Error("Failed to fetch menu packages");
+    }
+
+    const data = await res.json();
+    console.log("Fetched babyshoot packages:", data);
+    return data;
+  } catch (error) {
+    console.error("Error fetching babyshoot packages:", error);
+    return []; // return empty array to avoid crashes
+  }
+};
+useEffect(() => {
+  fetchBabyShootPackages().then((data) => {
+    setPackages(data);
+  });
+}, []);
 
   return (
     <div className=" bg-[#A2AF9B] relative overflow-hidden flex items-center justify-start md:justify-center">
