@@ -66,10 +66,47 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "aperture-spin": {
+          "0%, 100%": { transform: "rotate(0deg) skewX(-15deg)" },
+          "50%": { transform: "rotate(360deg) skewX(-5deg)" },
+        },
+        "glow-pulse": {
+          "0%": {
+            opacity: "0.5",
+            transform: "translate(-50%, -50%) scale(0.9)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translate(-50%, -50%) scale(1.1)",
+          },
+        },
+        "film-scroll": {
+          "0%": { transform: "translateY(0)" },
+          "100%": { transform: "translateY(-100%)" },
+        },
+        "film-scroll-reverse": {
+          "0%": { transform: "translateY(-100%)" },
+          "100%": { transform: "translateY(0)" },
+        },
+        'flash-charge': {
+          '0%, 100%': { opacity: '0.2', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.2)' },
+        },
+        'flash-burst': {
+          '0%': { opacity: '0', transform: 'scale(0)' },
+          '5%': { opacity: '1', transform: 'scale(5)' }, // Quick burst
+          '10%, 100%': { opacity: '0', transform: 'scale(5)' }, 
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "aperture": "aperture-spin 1.5s infinite linear",
+        "pulse-glow": "glow-pulse 1.5s infinite alternate",
+        'film': 'film-scroll 2s linear infinite',
+        'film-reverse': 'film-scroll-reverse 2s linear infinite',
+        'charge': 'flash-charge 1s ease-in-out infinite',
+        'burst': 'flash-burst 5s linear infinite', // Long cycle to pause between flashes
       },
     },
     container: { center: true, padding: "2rem", screens: { "2xl": "1400px" } },

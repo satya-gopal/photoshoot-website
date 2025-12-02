@@ -31,6 +31,39 @@ const photographyServices = [
   },
 ];
 
+
+const photographyServicesMobile = [
+  {
+    id: 1,
+    title: "Pre & Post-Weddings",
+    image: `${import.meta.env.VITE_IMAGE_BASE_URL}/frame-66.png`,
+    position: "top-[201px] left-[100px]  w-[280px] h-[372px]",
+    textPosition: "top-[581px] left-[171px]",
+   
+  },
+  {
+    id: 2,
+    title: "Cake Smash",
+    image: `${import.meta.env.VITE_IMAGE_BASE_URL}/frame-67.png`,
+    position: "top-[67px] left-[537px] w-[350px] h-[214px]",
+    textPosition: "top-[264px] left-[635px]",
+  },
+  {
+    id: 3,
+    title: "Couple\nPhotoshoots",
+    image: `${import.meta.env.VITE_IMAGE_BASE_URL}/frame-65.png`,
+    position: "top-[407px] left-[537px] w-[365px] h-[214px]",
+    textPosition: "top-[645px] left-[580px]",
+  },
+  {
+    id: 4,
+    title: "Model\nPhotoshoot",
+    image: `${import.meta.env.VITE_IMAGE_BASE_URL}/frame-68.png`,
+    position: "top-[201px] left-[1098px] w-[280px] h-[372px]",
+    textPosition: "top-[581px] right-[121px]",
+  },
+];
+
 export const PhotoGraphyServices = (): JSX.Element => {
   return (
     <div
@@ -61,15 +94,15 @@ export const PhotoGraphyServices = (): JSX.Element => {
       </div>
 
       {/* Mobile Layout */}
-      <div className="lg:hidden grid grid-cols-1 gap-8 p-6 max-w-md mx-auto">
-        {photographyServices.map((service) => (
+      <div className="lg:hidden grid grid-cols-2 gap-8 p-6 max-w-md mx-auto">
+        {photographyServicesMobile.map((service) => (
           <div key={service.id} className="flex flex-col items-center">
             <img
               src={service.image}
               alt={service.title}
               className="w-full rounded-lg object-cover"
             />
-            <h2 className="[font-family:'Barlow_Condensed',Helvetica] font-normal text-[#fbaf58] text-3xl text-center mt-4 whitespace-pre-line">
+            <h2 className="[font-family:'Barlow_Condensed',Helvetica] font-normal text-[#fbaf58] text-xl text-center mt-4 whitespace-pre-line">
               {service.title}
             </h2>
           </div>

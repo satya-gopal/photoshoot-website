@@ -7,9 +7,6 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "server": "tsx server/index.ts",
-    "db:push": "drizzle-kit push",
-    "db:seed": "tsx server/seed.ts",
     "start": "npm run server & npm run dev"
   },
   "dependencies": {

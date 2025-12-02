@@ -190,7 +190,14 @@ function BirthdayShootMenu() {
           <div className="relative inline-block">
             <div className="absolute -top-5 -right-5 w-12 h-12 bg-white rounded-sm shadow-md z-0"></div>
             <div className="absolute -bottom-3 -left-5 w-9 h-9 bg-white rounded-sm shadow-md z-0"></div>
-            <button className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
+            <button
+            onClick={() => {
+              window.open(
+                "https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20a%20Birthday%20Shoot.",
+                "_blank"
+              );
+            }}
+              className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
               BOOK
               <br />N O W
             </button>
@@ -249,7 +256,14 @@ function BirthdayShootMenu() {
                     <div className="relative inline-block">
                       <div className="absolute -top-5 -right-5 w-12 h-12 bg-white rounded-sm shadow-md z-0"></div>
                       <div className="absolute -bottom-3 -left-5 w-9 h-9 bg-white rounded-sm shadow-md z-0"></div>
-                      <button className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
+                      <button
+                      onClick={() => {
+                        window.open(
+                          "https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20a%20Birthday%20Shoot.",
+                          "_blank"
+                        );
+                      }}
+                      className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
                         BOOK
                         <br />N O W
                       </button>

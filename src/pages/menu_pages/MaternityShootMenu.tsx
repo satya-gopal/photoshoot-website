@@ -84,7 +84,7 @@ function MaternityShootMenu() {
             {/* Right Section: Image */}
             <div className="w-[280px] h-[80px]">
               <img
-                src={`${import.meta.env.VITE_IMAGE_BASE_URL}/WEB_MEDIA/Screenshot 2025-10-15 at 11.23.18 AM.png`}
+                src={`${import.meta.env.VITE_IMAGE_BASE_URL}/WEB_MEDIA/screenshot1.png`}
                 alt="Maternity shoot"
                 className="w-full h-full object-cover"
               />
@@ -147,7 +147,14 @@ function MaternityShootMenu() {
           <div className="relative inline-block">
             <div className="absolute -top-5 -right-5 w-12 h-12 bg-white rounded-sm shadow-md z-0"></div>
             <div className="absolute -bottom-3 -left-5 w-9 h-9 bg-white rounded-sm shadow-md z-0"></div>
-            <button className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
+            <button 
+             onClick={() => {
+              window.open(
+                "https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20a%20Maternity%20Shoot.",
+                "_blank"
+              );
+            }}
+            className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
               BOOK
               <br />N O W
             </button>
@@ -185,7 +192,7 @@ function MaternityShootMenu() {
                   </div>
                   <div className="w-[140px] h-[80px]">
                     <img
-                      src={`${import.meta.env.VITE_IMAGE_BASE_URL}/WEB_MEDIA/Screenshot 2025-10-15 at 11.23.18 AM.png`}
+                      src={`${import.meta.env.VITE_IMAGE_BASE_URL}/WEB_MEDIA/screenshot1.png`}
                       alt="Maternity shoot"
                       className="w-full h-full object-cover"
                     />
@@ -206,7 +213,14 @@ function MaternityShootMenu() {
               <div className="relative inline-block">
                 <div className="absolute -top-5 -right-5 w-12 h-12 bg-white rounded-sm shadow-md z-0"></div>
                 <div className="absolute -bottom-3 -left-5 w-9 h-9 bg-white rounded-sm shadow-md z-0"></div>
-                <button className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
+                <button 
+                onClick={() => {
+                  window.open(
+                    "https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20a%20Maternity%20Shoot.",
+                    "_blank"
+                  );
+                }}
+                className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
                   BOOK
                   <br />N O W
                 </button>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
+import { API_URL } from '../hooks/useContent';
 
 export default function AdminLogin() {
   const [username, setUsername] = useState('');
@@ -16,7 +17,6 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      const API_URL = 'http://localhost:3001';
       const response = await fetch(`${API_URL}/api/auth/login`, {
         method: 'POST',
         headers: {

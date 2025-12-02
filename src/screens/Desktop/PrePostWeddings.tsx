@@ -54,3 +54,4 @@ export const PrePostWeddings = (): JSX.Element => {
     </div>
   );
 };
+

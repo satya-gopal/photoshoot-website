@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { formatText } from '../screens/Desktop/BabyShoot';
 
 interface Section {
@@ -38,6 +38,9 @@ interface ReviewItem {
   timeAgo: string;             // "1 year ago"
   isPublished: boolean;
 }
+export const API_URL = 'https://app.powerfolio.in/shootingzone_be' // https:localhost:3001;
+// export const API_URL = "http://localhost:3001";
+
 
 export function useContent() {
   const [sections, setSections] = useState<Section[]>([]);
@@ -46,23 +49,26 @@ export function useContent() {
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const API_URL = 'http://localhost:3001';
+  // || 'http://localhost:3001';
+
+  const hasFetched = useRef(false);
 
   useEffect(() => {
+    if (hasFetched.current) return;
+    hasFetched.current = true;
+  
     fetchContent();
   }, []);
 
   const fetchContent = async () => {
     try {
-      const [sectionsRes, imagesRes, packagesRes, reviewsRes] = await Promise.all([
+      const [sectionsRes, packagesRes, reviewsRes] = await Promise.all([
         fetch(`${API_URL}/api/sections?published=true`),
-        fetch(`${API_URL}/api/images?published=true`),
         fetch(`${API_URL}/api/packages?published=true`),
         fetch(`${API_URL}/api/reviews?published=true`),
       ]);
 
       const sectionsData = await sectionsRes.json();
-      const imagesData = await imagesRes.json();
       const packagesData = await packagesRes.json();
       const reviewsData = await reviewsRes.json();
 
@@ -79,7 +85,6 @@ export function useContent() {
       }));
 
       setSections(sectionsData);
-      setImages(imagesData);
       setPackages(formattedPackages);
       setReviews(formattedReviews);
 

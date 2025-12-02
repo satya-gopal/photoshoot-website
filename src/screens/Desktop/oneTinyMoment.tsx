@@ -33,7 +33,7 @@ export const OneTinyMoment = (): JSX.Element => {
 
       {/* Image Section */}
       <section className="w-full flex justify-center">
-        <div className="flex flex-col md:flex-row items-center md:items-start justify-center gap-10 sm:gap-14 md:gap-16 lg:gap-[98px] w-full max-w-[1200px]">
+        <div className="flex flex-row items-center md:items-start justify-center gap-10 sm:gap-14 md:gap-16 lg:gap-[98px] w-full max-w-[1200px]">
           {photographyCategories.map((category) => (
             <article
               key={category.id}

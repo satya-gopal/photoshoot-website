@@ -2,8 +2,10 @@ import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useState } from "react";
 import { Header } from "../Desktop/Header";
 import Footer from "../Desktop/Footer";
+import { API_URL } from "../../hooks/useContent";
 
 export const ContactUs = () => {
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -19,14 +21,36 @@ export const ContactUs = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
+    setLoading(true);
+    try {
+      const res = await fetch(`${API_URL}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) throw new Error("Failed to send message");
+
+      alert("Message sent successfully!");
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong!");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="min-h-screen bg-white">
-
       <div className="relative w-full h-[300px] md:h-[400px] bg-[#0d1c28] flex items-center justify-center">
         <div className="text-center px-4">
           <h1 className="font-['Playfair',Helvetica] font-light text-white text-4xl md:text-6xl lg:text-7xl tracking-[0] leading-tight mb-4">
@@ -75,11 +99,11 @@ export const ContactUs = () => {
                     Email
                   </h3>
                   <p className="font-['Montserrat',Helvetica] text-gray-600">
-                  info@shootingzonehyderabad.com
+                    Shootingzonehyderabad@gmail.com
                   </p>
                 </div>
               </div>
-              
+
               <div className="flex items-start gap-4">
                 <div className="flex-shrink-0 w-12 h-12 bg-[#0d1c28] rounded-lg flex items-center justify-center">
                   <MapPin className="w-6 h-6 text-white" />
@@ -221,10 +245,44 @@ export const ContactUs = () => {
 
               <button
                 type="submit"
-                className="w-full bg-[#0d1c28] text-white py-3 px-6 rounded-lg font-['Poppins',Helvetica] font-semibold hover:bg-[#1a2f3f] transition-colors flex items-center justify-center gap-2"
+                disabled={loading}
+                className={`w-full bg-[#0d1c28] text-white py-3 px-6 rounded-lg 
+              font-['Poppins',Helvetica] font-semibold transition-colors 
+              flex items-center justify-center gap-2
+              ${
+                loading ? "opacity-70 cursor-not-allowed" : "hover:bg-[#1a2f3f]"
+              }`}
               >
-                <span>Send Message</span>
-                <Send className="w-5 h-5" />
+                {loading ? (
+                  <div className="flex items-center gap-2">
+                    <svg
+                      className="animate-spin h-5 w-5 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                      ></path>
+                    </svg>
+                    <span>Sending...</span>
+                  </div>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send className="w-5 h-5" />
+                  </>
+                )}
               </button>
             </form>
           </div>
@@ -258,7 +316,7 @@ export const ContactUs = () => {
 
         {/* WhatsApp Icon */}
         <a
-          href="https://wa.me/9000375863"
+          href="https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20photoshoot."
           target="_blank"
           rel="noopener noreferrer"
           className="relative w-14 h-14 rounded-full flex items-center justify-center bg-[#25D366] text-white shadow-lg hover:scale-110 transition-transform duration-300"
@@ -270,7 +328,6 @@ export const ContactUs = () => {
           </svg>
         </a>
       </div>
-
     </div>
   );
 };

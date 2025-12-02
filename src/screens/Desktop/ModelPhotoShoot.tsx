@@ -175,12 +175,12 @@ export const ModelPhotoShoot = (): JSX.Element => {
             </h1>
             <div className="bg-[#ebe9e8] py-3 sm:py-4 md:py-5 px-4 sm:px-6 md:px-8 inline-block mx-auto">
               <span className="[font-family:'Lalezar',Helvetica] text-black text-3xl sm:text-4xl md:text-5xl">
-                {rawDescription || "PHOTO"}
+              {rawDescription || "PHOTO"}&nbsp;{rawContent || "SHOOT"}
               </span>
             </div>
-            <h2 className="[font-family:'Lalezar',Helvetica] text-neutral-100 text-5xl sm:text-6xl md:text-7xl mt-2">
+            {/* <h2 className="[font-family:'Lalezar',Helvetica] text-neutral-100 text-5xl sm:text-6xl md:text-7xl mt-2">
               {rawContent || "SHOOT"}
-            </h2>
+            </h2> */}
           </div>
 
           {/* Images Grid */}

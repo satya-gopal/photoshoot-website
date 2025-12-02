@@ -11,38 +11,44 @@ import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import { Header } from "./screens/Desktop/Header";
 import Footer from "./screens/Desktop/Footer";
+import { useContent } from "./hooks/useContent";
+import ApertureLoader from "./components/Loader";
+import FilmStripLoader from "./components/Loader";
+import CameraFlashLoader from "./components/Loader";
+import PublicLayout from "./components/PublicLayout";
 
 function App() {
+  const { loading } = useContent();
+
   return (
-    <Router>
-      <Routes>
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        
-        <Route
-          path="*"
-          element={
-            <div className="bg-white flex flex-col">
-              <Header />
-              <main className="flex-1">
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/contact" element={<ContactUs />} />
-                  <Route path="/babyshootmenu" element={<BabyShootMenu />} />
-                  <Route path="/weddingshootmenu" element={<WeddingShootMenu/>}/>
-                  <Route path="/birthdayshootmenu" element={<BirthdayShootMenu/>}/>
-                  <Route path="/maternityshootmenu" element={<MaternityShootMenu/>}/>
-                  <Route path="/modelshootmenu" element={<ModelShootMenu/>}/>
-                  <Route path="/newbornmenu" element={<NewBornShootMenu/>}/>
-                </Routes>
-              </main>
-              <Footer />
-            </div>
-          }
-        />
-      </Routes>
-    </Router>
+    <>
+      <CameraFlashLoader isLoading={loading} />
+
+      <Router>
+        <Routes>
+
+          <Route path="/admin/login" element={<AdminLogin />} />
+
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+
+          {/* Public Website Pages (Public Layout) */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/contact" element={<ContactUs />} />
+            <Route path="/babyshootmenu" element={<BabyShootMenu />} />
+            <Route path="/weddingshootmenu" element={<WeddingShootMenu />} />
+            <Route path="/birthdayshootmenu" element={<BirthdayShootMenu />} />
+            <Route path="/maternityshootmenu" element={<MaternityShootMenu />} />
+            <Route path="/modelshootmenu" element={<ModelShootMenu />} />
+            <Route path="/newbornmenu" element={<NewBornShootMenu />} />
+          </Route>
+
+        </Routes>
+      </Router>
+    </>
   );
 }
 
 export default App;
+
+

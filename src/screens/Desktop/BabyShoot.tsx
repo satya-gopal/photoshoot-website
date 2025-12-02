@@ -103,9 +103,7 @@ export const BabyShoot = (): JSX.Element => {
           <div
             className="absolute top-[-63px] inset-0 flex flex-col items-center justify-center gap-10 overflow-hidden bg-cover bg-center z-10"
             style={{
-              backgroundImage: `url(${
-                import.meta.env.VITE_IMAGE_BASE_URL
-              }/frame-23.png)`,
+              backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/frame-23.png)`,
             }}
           >
             <h1
@@ -169,8 +167,7 @@ export const BabyShoot = (): JSX.Element => {
             className="z-40 absolute bottom-0 left-0 w-full h-[30%] bg-cover"
             style={{
               backgroundImage: `url(${
-                import.meta.env.VITE_IMAGE_BASE_URL
-              }/frame-2322.png)`,
+                import.meta.env.VITE_IMAGE_BASE_URL}/frame-2322.png)`,
               backgroundPosition: "65% center",
             }}
           />

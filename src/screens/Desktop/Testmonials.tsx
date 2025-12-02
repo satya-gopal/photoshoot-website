@@ -132,7 +132,22 @@ import { useContent } from "../../hooks/useContent";
 
 function Testimonials() {
   const { reviews, loading } = useContent();
-
+  const repeatToFour = (arr: any) => {
+    if (!arr.length) return [];  
+    const repeated = [];
+  
+    while (repeated.length < 4) {
+      repeated.push(...arr);
+    }
+  
+    return repeated.slice(0, 4);
+  };
+  
+  const fixedReviews = repeatToFour(reviews);
+  
+  // Now split into first 2 and last 2
+  const firstTwo = fixedReviews.slice(0, 2);
+  const lastTwo = fixedReviews.slice(2, 4);
 
   return (
     <div className="md:h-[813px] flex items-center justify-center bg-black">
@@ -166,7 +181,7 @@ function Testimonials() {
            </h2>
 
            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mx-auto">
-           {reviews.map((rev) => (
+           {firstTwo.map((rev) => (
               <ReviewCard key={rev.id} name={rev.name} text={rev.text} rating={rev.rating} timeAgo={rev.timeAgo} />
             ))}
 
@@ -182,12 +197,17 @@ function Testimonials() {
               <div className="text-white text-sm tracking-[0.2em] mb-6">
                 1,397 REVIEWS
               </div>
-              <button className="bg-[#FFA500] text-black px-5 py-2 rounded-full font-semibold tracking-wider hover:bg-[#FF8C00] transition-colors text-sm">
+              <button   onClick={() => {
+              window.open(
+                "https://www.google.com/search?q=shooting+zone+hyderabad&oq=shooting+&gs_lcrp=EgZjaHJvbWUqDggAEEUYJxg7GIAEGIoFMg4IABBFGCcYOxiABBiKBTINCAEQABiDARixAxiABDIKCAIQLhixAxiABDIGCAMQRRg8MgYIBBBFGDwyBggFEEUYPDIGCAYQRRg8MgYIBxBFGDyoAgiwAgHxBZcVhpCJFgG_8QWXFYaQiRYBvw&sourceid=chrome&ie=UTF-8&sei=YfcjaYr1L5Gw4-EPoP_fsAw#lrd=0x3bcb939d6cb7c611:0x6c5b86d986ca1e93,1",
+                "_blank"
+              );
+            }}   className="bg-[#FFA500] text-black px-5 py-2 rounded-full font-semibold tracking-wider hover:bg-[#FF8C00] transition-colors text-sm">
                 VIEW ALL REVIEWS
               </button>
             </div>
 
-            {reviews.map((rev) => (
+            {lastTwo.map((rev) => (
               <ReviewCard key={rev.id} name={rev.name} text={rev.text} rating={rev.rating} timeAgo={rev.timeAgo} />
             ))}
           </div>
@@ -199,7 +219,13 @@ function Testimonials() {
 
 function ReviewCard({ name, text, rating, timeAgo }: { name: string; text: string; rating: number; timeAgo: string }) {
   return (
-    <div className="bg-gradient-to-b from-gray-800 to-gray-900 rounded-2xl p-5 shadow-2xl flex flex-col justify-between">
+    <div  onClick={() => {
+      window.open(
+        "https://www.google.com/search?q=shooting+zone+hyderabad&oq=shooting+&gs_lcrp=EgZjaHJvbWUqDggAEEUYJxg7GIAEGIoFMg4IABBFGCcYOxiABBiKBTINCAEQABiDARixAxiABDIKCAIQLhixAxiABDIGCAMQRRg8MgYIBBBFGDwyBggFEEUYPDIGCAYQRRg8MgYIBxBFGDyoAgiwAgHxBZcVhpCJFgG_8QWXFYaQiRYBvw&sourceid=chrome&ie=UTF-8&sei=YfcjaYr1L5Gw4-EPoP_fsAw#lrd=0x3bcb939d6cb7c611:0x6c5b86d986ca1e93,1",
+        "_blank"
+      );
+    }}  
+    className="bg-gradient-to-b from-gray-800 to-gray-900 rounded-2xl p-5 shadow-2xl flex flex-col justify-between">
       <div className="bg-white rounded-xl p-4 h-full flex flex-col justify-between">
         <div>
           <div className="flex items-center mb-3">
@@ -214,7 +240,14 @@ function ReviewCard({ name, text, rating, timeAgo }: { name: string; text: strin
           <p className="text-gray-800 text-xs leading-relaxed mb-3">{text}</p>
         </div>
         <div>
-          <div className="text-blue-600 text-xs mb-3">Read more</div>
+          <button 
+           onClick={() => {
+              window.open(
+                "https://www.google.com/search?q=shooting+zone+hyderabad&oq=shooting+&gs_lcrp=EgZjaHJvbWUqDggAEEUYJxg7GIAEGIoFMg4IABBFGCcYOxiABBiKBTINCAEQABiDARixAxiABDIKCAIQLhixAxiABDIGCAMQRRg8MgYIBBBFGDwyBggFEEUYPDIGCAYQRRg8MgYIBxBFGDyoAgiwAgHxBZcVhpCJFgG_8QWXFYaQiRYBvw&sourceid=chrome&ie=UTF-8&sei=YfcjaYr1L5Gw4-EPoP_fsAw#lrd=0x3bcb939d6cb7c611:0x6c5b86d986ca1e93,1",
+                "_blank"
+              );
+            }}  
+          className="text-blue-600 text-xs mb-3 ">Read more</button>
           <div className="flex items-center justify-between">
             <div className="flex">
               {[...Array(rating)].map((_, i) => (

@@ -154,19 +154,19 @@ export default function Footer() {
             </h3>
             <div className="flex gap-3 sm:gap-4 mb-6 sm:mb-8 justify-center sm:justify-center lg:justify-start">
               <a
-                href="https://www.facebook.com/theshootingspot/"
+                href="https://www.facebook.com/shootingzonehyderabad/"
                 className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 border-2 border-white rounded-full hover:bg-white hover:text-gray-800 transition-all"
               >
                 <Facebook size={18} className="sm:w-6 sm:h-6" />
               </a>
               <a
-                href="https://www.youtube.com/@theshootingspot/"
+                href="https://www.youtube.com/@shootingzonehyderabad"
                 className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 border-2 border-white rounded-full hover:bg-white hover:text-gray-800 transition-all"
               >
                 <AiOutlineYoutube size={18} className="sm:w-6 sm:h-6" />
               </a>
               <a
-                href="https://www.instagram.com/the_shooting_spot/"
+                href="https://www.instagram.com/shootingzonehyderabad/"
                 className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 border-2 border-white rounded-full hover:bg-white hover:text-gray-800 transition-all"
               >
                 <AiOutlineInstagram size={18} className="sm:w-6 sm:h-6" />
@@ -192,7 +192,7 @@ export default function Footer() {
 
               <div className="flex flex-row  gap-3 sm:gap-4 justify-center sm:justify-center lg:justify-start">
                 <a
-                  href="mailto:info@shootingzonehyderabad.com"
+                  href="mailto:shootingzonehyderabad@gmail.com"
                   className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 border-2 border-white rounded-full hover:bg-white hover:text-gray-800 transition-all"
                 >
                   <Mail size={18} className="sm:w-6 sm:h-6" />

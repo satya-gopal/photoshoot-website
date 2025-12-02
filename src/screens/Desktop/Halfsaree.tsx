@@ -87,7 +87,7 @@ export const HalfSaree = (): JSX.Element => {
                 />
               </div>
             </div>
-            <div className="mt-6 bg-[#bfbdbd] text-white py-2 rounded-sm w-[90%] text-center">
+            <div className="mt-6 bg-[#bfbdbd] text-black text-bold py-2 rounded-sm w-[90%] text-center">
               <h1 className="text-md font-light tracking-wide whitespace-nowrap overflow-hidden ">
                 {title}
               </h1>

@@ -26,9 +26,7 @@ export const CouplePhotoshoot = (): JSX.Element => {
     bg-cover bg-[50%_50%]
   "
           style={{
-            backgroundImage: `url(${
-              import.meta.env.VITE_IMAGE_BASE_URL
-            }/frame-57.png)`,
+            backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/frame-57.png)`,
           }}
         />
 
