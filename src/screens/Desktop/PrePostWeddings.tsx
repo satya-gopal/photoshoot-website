@@ -51,6 +51,12 @@ export const PrePostWeddings = (): JSX.Element => {
           />
         </div>
       </div>
+      <span className="sr-only">
+          Celebrate your story with cinematic couple, pre and post wedding
+          shoots. We guide you with easy poses and creative frames so you don’t
+          feel awkward in front of the camera, and you walk away with photos
+          that feel real and personal.
+        </span>
     </div>
   );
 };

@@ -1,8 +1,10 @@
 import React from "react";
 import { useContent } from "../../hooks/useContent";
 import { formatText } from "./BabyShoot";
+import { useNavigate } from "react-router-dom";
 
 export const CouplePhotoshoot = (): JSX.Element => {
+  const navigate = useNavigate();
   const { getSection } = useContent();
   const coupleSection = getSection("couple");
   const rawTitle = coupleSection?.title || `COUPLE PHOTOSHOOTS`;
@@ -16,6 +18,7 @@ export const CouplePhotoshoot = (): JSX.Element => {
       >
         {/* First image */}
         <div
+        aria-label="pre and post wedding couple photoshoot at Shooting Zone Hyderabad"
           className="
     lg:absolute md:absolute relative
     lg:top-[-285px] md:top-[-150px] top-0 left-0
@@ -26,11 +29,14 @@ export const CouplePhotoshoot = (): JSX.Element => {
     bg-cover bg-[50%_50%]
   "
           style={{
-            backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/frame-57.png)`,
+            backgroundImage: `url(${
+              import.meta.env.VITE_IMAGE_BASE_URL
+            }/frame-57.png)`,
           }}
         />
 
         <div
+        aria-label="couple photoshoot in Hyderabad with vibrant outdoor styled backdrop"
           className="
     lg:absolute md:absolute relative
     top-[0px] lg:top-0 md:top-0 left-0 pr-32
@@ -48,16 +54,22 @@ export const CouplePhotoshoot = (): JSX.Element => {
 
         {/* Text section */}
         <section className="absolute lg:top-[645px] md:top-[450px] top-[340px] w-full lg:h-[135px] md:h-[100px] h-[80px] flex bg-white overflow-hidden items-center justify-center lg:justify-start px-4">
-          <h1
+          <h2
             className="lg:mt-[18px] mt-0 lg:w-[853px] w-auto lg:h-[132px] h-auto lg:ml-[678px] ml-0 font-normal text-black lg:text-[110px] md:text-[60px] text-[36px] tracking-[0] leading-[normal] lg:whitespace-nowrap whitespace-normal text-center lg:text-left"
             style={{ fontFamily: "Smooch Sans, sans-serif" }} //[font-family:'Smooch Sans',sans-serif]
           >
             {title}
-          </h1>
+          </h2>
         </section>
 
         {/* Bar under text */}
         <div className="absolute lg:top-[552px] md:top-[380px] top-[1050px] lg:left-[335px] md:left-[150px] left-[0px] w-full lg:w-[1119px] md:w-[calc(100%-150px)] h-8 lg:h-12 md:h-10 bg-[#418779]" />
+        <span className="sr-only">
+          Celebrate your story with cinematic couple, pre and post wedding
+          shoots. We guide you with easy poses and creative frames so you don’t
+          feel awkward in front of the camera, and you walk away with photos
+          that feel real and personal.
+        </span>
       </section>
     </div>
   );
@@ -79,9 +91,9 @@ export const CouplePhotoshoot = (): JSX.Element => {
 
 //       {/* White Section with Title */}
 //       <section className="absolute bottom-0 w-full bg-white flex justify-center lg:justify-start items-center px-4 py-6 md:py-8">
-//         <h1 className="text-black font-normal [font-family:'Mirza',Helvetica] text-[8vw] md:text-[60px] lg:text-[100px] leading-none text-center lg:text-left">
+//         <h2 className="text-black font-normal [font-family:'Mirza',Helvetica] text-[8vw] md:text-[60px] lg:text-[100px] leading-none text-center lg:text-left">
 //           Couple Photoshoots
-//         </h1>
+//         </h2>
 //       </section>
 //     </main>
 //   );

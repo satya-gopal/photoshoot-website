@@ -3,10 +3,12 @@ import { useContent } from "../../hooks/useContent";
 
 export const Services = (): JSX.Element => {
   const { getSection } = useContent();
-  
-  const aboutSection = getSection('about');
-  const rawDescription = aboutSection?.description || `We offer the best /n service to our customers`;
-  
+
+  const aboutSection = getSection("about");
+  const rawDescription =
+    aboutSection?.description ||
+    `We offer the best /n service to our customers`;
+
   // Convert `/n` to real newline
   const description = rawDescription.replace(/\/n/g, "\n");
   // style={{
@@ -15,12 +17,15 @@ export const Services = (): JSX.Element => {
   return (
     <main
       id="about"
+      aria-label="Indoor photoshoot studio in Hyderabad at Shooting Zone Hyderabad"
       className="relative w-full h-[813px]  flex items-center justify-center p-4"
       style={{
-        backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/desktop---10.jpg)`,
-        backgroundPosition: '50% 50%',
-        backgroundSize: 'cover',
-        backgroundRepeat: 'no-repeat'
+        backgroundImage: `url(${
+          import.meta.env.VITE_IMAGE_BASE_URL
+        }/desktop---10.jpg)`,
+        backgroundPosition: "50% 50%",
+        backgroundSize: "cover",
+        backgroundRepeat: "no-repeat",
       }}
     >
       <span
@@ -28,6 +33,16 @@ export const Services = (): JSX.Element => {
         style={{ fontFamily: "'Poiret One', Helvetica" }}
       >
         {description}
+      </span>
+
+      <span className="sr-only">
+        {" "}
+        Shooting Zone Hyderabad is a dedicated indoor photoshoot location in
+        Hyderabad, designed for babies, kids, maternity and couples. Our studio
+        has multiple themed sets, professional lighting and child-friendly props
+        so you get high-quality photos without worrying about weather or crowds.
+        Whether it’s a first birthday, maternity milestone or a pre wedding
+        shoot, our team helps you pose, relax and enjoy the experience.
       </span>
     </main>
   );

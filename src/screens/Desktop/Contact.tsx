@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Header } from "../Desktop/Header";
 import Footer from "../Desktop/Footer";
 import { API_URL } from "../../hooks/useContent";
+import { Link } from "react-router-dom";
 
 export const ContactUs = () => {
   const [loading, setLoading] = useState(false);
@@ -53,11 +54,14 @@ export const ContactUs = () => {
     <div className="min-h-screen bg-white">
       <div className="relative w-full h-[300px] md:h-[400px] bg-[#0d1c28] flex items-center justify-center">
         <div className="text-center px-4">
-          <h1 className="font-['Playfair',Helvetica] font-light text-white text-4xl md:text-6xl lg:text-7xl tracking-[0] leading-tight mb-4">
+          <h3 className="font-['Playfair',Helvetica] font-light text-white text-4xl md:text-6xl lg:text-7xl tracking-[0] leading-tight mb-4">
             Contact Us
-          </h1>
+          </h3>
           <p className="font-['Montserrat',Helvetica] font-medium text-white text-base md:text-lg tracking-[0] leading-[normal]">
-            We'd Love to Hear From You
+            We'd Love to Hear From{" "}
+            <Link to="/adminlogin" className="cursor-pointer">
+              You
+            </Link>
           </p>
         </div>
       </div>
@@ -85,7 +89,19 @@ export const ContactUs = () => {
                     Phone
                   </h3>
                   <p className="font-['Montserrat',Helvetica] text-gray-600">
-                    +91 9000375893 || +91 9000375863
+                    <a
+                      href="tel:+919000375893"
+                      className="text-blue-600 underline"
+                    >
+                      +91 90003 75893
+                    </a>{" "}
+                    ||{" "}
+                    <a
+                      href="tel:+919000375863"
+                      className="text-blue-600 underline"
+                    >
+                      +91 9000375863
+                    </a>
                   </p>
                 </div>
               </div>
@@ -113,10 +129,17 @@ export const ContactUs = () => {
                     Location
                   </h3>
                   <p className="font-['Montserrat',Helvetica] text-gray-600">
-                    Door No: 25-35/3/D, 5th Floor, Sekhar Archade IT Cell,
-                    Mumbai High Way 65, RC Reddy Colony
+                    Shooting Zone Hyderabad, 5th Floor, Shekar Arcade IT Cell,
                     <br />
-                    Near Beeramguda Kaman, Hyderabad - 502032.
+                    Mumbai Highway Rd, RC Reddy Colony, Hyderabad, Telangana
+                    502032 <br />
+                    Phone:{" "}
+                    <a
+                      href="tel:+919000375893"
+                      className="text-blue-600 underline"
+                    >
+                      +91 90003 75893
+                    </a>
                   </p>
                 </div>
               </div>
@@ -247,11 +270,13 @@ export const ContactUs = () => {
                 type="submit"
                 disabled={loading}
                 className={`w-full bg-[#0d1c28] text-white py-3 px-6 rounded-lg 
-              font-['Poppins',Helvetica] font-semibold transition-colors 
-              flex items-center justify-center gap-2
-              ${
-                loading ? "opacity-70 cursor-not-allowed" : "hover:bg-[#1a2f3f]"
-              }`}
+                font-['Poppins',Helvetica] font-semibold transition-colors 
+                flex items-center justify-center gap-2
+                ${
+                  loading
+                    ? "opacity-70 cursor-not-allowed"
+                    : "hover:bg-[#1a2f3f]"
+                }`}
               >
                 {loading ? (
                   <div className="flex items-center gap-2">
@@ -288,20 +313,37 @@ export const ContactUs = () => {
           </div>
         </div>
 
-        <div className="mt-16 w-full h-[300px] md:h-[400px] bg-gray-200 rounded-lg overflow-hidden">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3804.958493260812!2d78.2990164!3d17.509494699999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb939d6cb7c611%3A0x6c5b86d986ca1e93!2sShooting%20Zone%20Hyderabad!5e0!3m2!1sen!2sin!4v1761116396637!5m2!1sen!2sin"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Baby Shooting Zone Location"
-          ></iframe>
+        <div className="mt-16">
+          <h2 className="font-['Playfair',Helvetica] text-2xl md:text-4xl font-light text-[#0d1c28] mb-4 text-center">
+            Find Our Photoshoot Studio in Hyderabad
+          </h2>
+          <div className="w-full h-[300px] md:h-[400px] bg-gray-200 rounded-lg overflow-hidden mb-4">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3804.958493260812!2d78.2990164!3d17.509494699999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb939d6cb7c611%3A0x6c5b86d986ca1e93!2sShooting%20Zone%20Hyderabad!5e0!3m2!1sen!2sin!4v1761116396637!5m2!1sen!2sin"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Shooting Zone Hyderabad Location"
+            ></iframe>
+          </div>
+          <div className="text-center space-y-3">
+            <p className="font-['Montserrat',Helvetica] text-gray-600">
+              Use the map above to get directions to Shooting Zone Hyderabad.
+            </p>
+            <a
+              href="https://www.google.com/maps/place/Shooting+Zone+Hyderabad/@17.5094947,78.2990164,17z/data=!4m8!3m7!1s0x3bcb939d6cb7c611:0x6c5b86d986ca1e93!8m2!3d17.5094947!4d78.2990164!9m1!1b1!16s%2Fg%2F11k53vz8vx?entry=ttu&g_ep=EgoyMDI1MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block font-['Poppins',Helvetica] font-medium text-[#0d1c28] hover:text-blue-600 underline transition-colors"
+            >
+              View us on Google Maps and check our latest reviews →
+            </a>
+          </div>
         </div>
       </div>
-
       {/* Floating WhatsApp & Call Icons */}
       <div className="fixed bottom-20 right-8 flex flex-col gap-12 z-50">
         {/* Phone Icon */}

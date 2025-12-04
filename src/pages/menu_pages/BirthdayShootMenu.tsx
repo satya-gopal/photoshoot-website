@@ -15,7 +15,7 @@ function BirthdayShootMenu() {
         "BIRTHDAY 5 Hour's",
         "CANDID PHOTOGRAPHY",
       ],
-      videoDetails:["Unlimited Soft Copies",],
+      videoDetails: ["Unlimited Soft Copies"],
       complimentaryItems: ["30 Edited Pics", "( 12x18 ) 1 Photo Frame"],
       originalPrice: "39,000",
       price: "32,499",
@@ -126,13 +126,13 @@ function BirthdayShootMenu() {
         <div className="w-[260px] flex">
           {/* Left Section: Text only */}
           <div className="flex-1 pl-3 bg-[#d3d4d6] flex flex-col justify-center py-2">
-            <h1 className="text-[#97a08e] py-1 font-bold tracking-wide leading-none text-[28px]">
+            <h2 className="text-[#97a08e] py-1 font-bold tracking-wide leading-none text-[28px]">
               BIRTHDAY
-            </h1>
+            </h2>
             <div className="h-[2px] bg-[#97a08e] w-full"></div>
-            <h1 className="py-1 pr-8 text-[#97a08e] font-bold tracking-wide leading-none text-[28px]">
+            <h2 className="py-1 pr-8 text-[#97a08e] font-bold tracking-wide leading-none text-[28px]">
               PRE BIRTHDAY
-            </h1>
+            </h2>
           </div>
         </div>
 
@@ -160,7 +160,9 @@ function BirthdayShootMenu() {
         {/* Rotated image - birthday collage */}
         <div className="absolute top-[88px] right-[3%] w-72 h-36 rounded-xl shadow-2xl transform overflow-hidden bg-white p-2">
           <img
-            src={`${import.meta.env.VITE_IMAGE_BASE_URL}/WEB_MEDIA/birthdaygroup.png`}
+            src={`${
+              import.meta.env.VITE_IMAGE_BASE_URL
+            }/WEB_MEDIA/birthdaygroup.png`}
             alt="Birthday photoshoot"
             className="w-full h-full object-cover rounded-lg"
           />
@@ -191,20 +193,21 @@ function BirthdayShootMenu() {
             <div className="absolute -top-5 -right-5 w-12 h-12 bg-white rounded-sm shadow-md z-0"></div>
             <div className="absolute -bottom-3 -left-5 w-9 h-9 bg-white rounded-sm shadow-md z-0"></div>
             <button
-            onClick={() => {
-              window.open(
-                "https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20a%20Birthday%20Shoot.",
-                "_blank"
-              );
-            }}
-              className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
+              onClick={() => {
+                window.open(
+                  "https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20a%20Birthday%20Shoot.",
+                  "_blank"
+                );
+              }}
+              className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800"
+            >
               BOOK
               <br />N O W
             </button>
           </div>
         </div>
         <div className="absolute bottom-[40px] left-1/2 transform -translate-x-1/2 flex justify-center">
-        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <button className="w-8 h-1 bg-white rounded-full"></button>
             <button className="w-2 h-2 bg-white/60 rounded-full"></button>
             <button className="w-2 h-2 bg-white/60 rounded-full"></button>
@@ -218,73 +221,76 @@ function BirthdayShootMenu() {
 
       {/* MOBILE VIEW */}
       <div className="block lg:hidden w-full px-6 py-8 space-y-12">
-              {packages.map((pkg, index) => (
-                <div key={index} className="space-y-6 flex flex-col items-center">
-                  {/* Maternity header + image */}
-                  <div className="w-full flex justify-start">
-                    <div className="inline-block bg-[#c8cdc3]">
-                      <div className="flex w-[280px]">
-                        <div className="flex-1 pl-3 bg-[#d3d4d6] flex flex-col justify-center">
-                          <h1 className="text-[#97a08e] py-1 font-bold tracking-wide leading-none text-xl">
-                            BIRTHDAY
-                          </h1>
-                          <div className="h-[2px] bg-[#97a08e] w-full"></div>
-                          <h1 className="py-1 pr-8 text-[#97a08e] font-bold tracking-wide leading-none text-xl">
-                            SHOOTS
-                          </h1>
-                        </div>
-                        <div className="w-[140px] h-[80px]">
-                          <img
-                            src={`${import.meta.env.VITE_IMAGE_BASE_URL}/WEB_MEDIA/DSC02975.JPG`}
-                            alt="BIRTHDAY shoot"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      </div>
-                    </div>
+        {packages.map((pkg, index) => (
+          <div key={index} className="space-y-6 flex flex-col items-center">
+            {/* Maternity header + image */}
+            <div className="w-full flex justify-start">
+              <div className="inline-block bg-[#c8cdc3]">
+                <div className="flex w-[280px]">
+                  <div className="flex-1 pl-3 bg-[#d3d4d6] flex flex-col justify-center">
+                    <h2 className="text-[#97a08e] py-1 font-bold tracking-wide leading-none text-xl">
+                      BIRTHDAY
+                    </h2>
+                    <div className="h-[2px] bg-[#97a08e] w-full"></div>
+                    <h2 className="py-1 pr-8 text-[#97a08e] font-bold tracking-wide leading-none text-xl">
+                      SHOOTS
+                    </h2>
                   </div>
-      
-                  {/* Package - centered, natural width */}
-                  <div className="flex justify-center w-full">
-                    <div className="inline-block">
-                      <PackageCard {...pkg} />
-                    </div>
-                  </div>
-      
-                  {/* Book Now Button */}
-                  <div className="flex justify-center pt-4">
-                    <div className="relative inline-block">
-                      <div className="absolute -top-5 -right-5 w-12 h-12 bg-white rounded-sm shadow-md z-0"></div>
-                      <div className="absolute -bottom-3 -left-5 w-9 h-9 bg-white rounded-sm shadow-md z-0"></div>
-                      <button
-                      onClick={() => {
-                        window.open(
-                          "https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20a%20Birthday%20Shoot.",
-                          "_blank"
-                        );
-                      }}
-                      className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800">
-                        BOOK
-                        <br />N O W
-                      </button>
-                    </div>
-                  </div>
-      
-                  {/* Bottom dots */}
-                  <div className="w-full flex justify-center pt-4">
-                    <div className="flex items-center gap-2">
-                      <button className="w-8 h-1 bg-white rounded-full"></button>
-                      <button className="w-2 h-2 bg-white/60 rounded-full"></button>
-                      <button className="w-2 h-2 bg-white/60 rounded-full"></button>
-                      <div className="w-24 h-1 bg-white/40 rounded-full"></div>
-                      <button className="w-2 h-2 bg-white/60 rounded-full"></button>
-                      <button className="w-2 h-2 bg-white/60 rounded-full"></button>
-                      <button className="w-8 h-1 bg-white rounded-full"></button>
-                    </div>
+                  <div className="w-[140px] h-[80px]">
+                    <img
+                      src={`${
+                        import.meta.env.VITE_IMAGE_BASE_URL
+                      }/WEB_MEDIA/DSC02975.JPG`}
+                      alt="BIRTHDAY shoot"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                 </div>
-              ))}
+              </div>
             </div>
+
+            {/* Package - centered, natural width */}
+            <div className="flex justify-center w-full">
+              <div className="inline-block">
+                <PackageCard {...pkg} />
+              </div>
+            </div>
+
+            {/* Book Now Button */}
+            <div className="flex justify-center pt-4">
+              <div className="relative inline-block">
+                <div className="absolute -top-5 -right-5 w-12 h-12 bg-white rounded-sm shadow-md z-0"></div>
+                <div className="absolute -bottom-3 -left-5 w-9 h-9 bg-white rounded-sm shadow-md z-0"></div>
+                <button
+                  onClick={() => {
+                    window.open(
+                      "https://wa.me/9000375863?text=Hello%20Shooting%20Zone%20Hyderabad%2C%20I%27m%20interested%20in%20a%20Birthday%20Shoot.",
+                      "_blank"
+                    );
+                  }}
+                  className="relative z-10 bg-[#DCCFC0] transition-colors px-20 py-2 rounded-2xl shadow-lg text-xl font-bold tracking-wider text-gray-800"
+                >
+                  BOOK
+                  <br />N O W
+                </button>
+              </div>
+            </div>
+
+            {/* Bottom dots */}
+            <div className="w-full flex justify-center pt-4">
+              <div className="flex items-center gap-2">
+                <button className="w-8 h-1 bg-white rounded-full"></button>
+                <button className="w-2 h-2 bg-white/60 rounded-full"></button>
+                <button className="w-2 h-2 bg-white/60 rounded-full"></button>
+                <div className="w-24 h-1 bg-white/40 rounded-full"></div>
+                <button className="w-2 h-2 bg-white/60 rounded-full"></button>
+                <button className="w-2 h-2 bg-white/60 rounded-full"></button>
+                <button className="w-8 h-1 bg-white rounded-full"></button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

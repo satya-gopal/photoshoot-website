@@ -1,8 +1,10 @@
 import { Facebook, Youtube, Instagram, Globe, Mail, Phone } from "lucide-react";
 import { FaFacebookF } from "react-icons/fa";
-import { AiOutlineFacebook, AiOutlineInstagram, AiOutlineYoutube } from "react-icons/ai";
-
-
+import {
+  AiOutlineFacebook,
+  AiOutlineInstagram,
+  AiOutlineYoutube,
+} from "react-icons/ai";
 
 export default function Footer() {
   return (
@@ -10,11 +12,11 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-center mb-8 sm:mb-10 lg:mb-12">
           <button>
-          <a
-          href="contact"
-          className="bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white font-bold text-2xl sm:text-3xl lg:text-4xl px-8 sm:px-12 lg:px-16 py-4 sm:py-5 lg:py-6 rounded-lg shadow-xl transition-all duration-300 tracking-wider w-full sm:w-auto">
-           
-            GET IN TOUCH
+            <a
+              href="contact"
+              className="bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-white font-bold text-2xl sm:text-3xl lg:text-4xl px-8 sm:px-12 lg:px-16 py-4 sm:py-5 lg:py-6 rounded-lg shadow-xl transition-all duration-300 tracking-wider w-full sm:w-auto"
+            >
+              GET IN TOUCH
             </a>
           </button>
         </div>
@@ -184,7 +186,7 @@ export default function Footer() {
                 <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-40 lg:h-40 flex items-center justify-center">
                   <img
                     src={`${import.meta.env.VITE_IMAGE_BASE_URL}/studioqr.png`} // public folder path
-                    alt="Studio QR"
+                    alt="QR code to contact Shooting Zone Hyderabad studio on WhatsApp"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -233,9 +235,12 @@ export default function Footer() {
               />
             </svg>
             <p>
-              Door No: 25-35/3/D, 5th Floor, Sekhar Archade IT Cell, Mumbai High
-              Way 65, RC Reddy Colony, Near Beeramguda Kaman, Hyderabad -
-              502032.
+              Shooting Zone Hyderabad 5th floor, Shekar Arcade IT cell, Mumbai
+              Highway Rd, RC Reddy Colony, Hyderabad, Telangana 502032 
+              Phone:{" "}
+              <a href="tel:+919000375893" className="underline">
+                +91 90003 75893
+              </a>
             </p>
           </div>
         </div>

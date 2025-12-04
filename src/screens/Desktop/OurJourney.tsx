@@ -22,9 +22,9 @@ export const OurJourney = (): JSX.Element => {
 
       {/* ✨ Caption */}
       {/* className="max-w-[773px] [font-family:'Mirza',Helvetica] font-normal text-white text-3xl text-center tracking-[0] leading-normal" */}
-      <h1 className="whitespace-pre-line text-white  text-xl tracking-[0.3em] text-center font-light">
+      <p className="whitespace-pre-line text-white  text-xl tracking-[0.3em] text-center font-light">
        {description}
-      </h1>
+      </p>
     </div>
   );
 };

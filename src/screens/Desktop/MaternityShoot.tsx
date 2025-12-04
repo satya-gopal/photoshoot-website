@@ -1,8 +1,11 @@
 import React from "react";
 import { useContent } from "../../hooks/useContent";
 import { formatText } from "./BabyShoot";
+import { useNavigate } from "react-router-dom";
 
 export const MaternityShoot = (): JSX.Element => {
+    const navigate = useNavigate();
+  
   const floralElements = [
     { top: "32px", left: "52px" },
     { top: "32px", left: "192px" },
@@ -30,7 +33,7 @@ export const MaternityShoot = (): JSX.Element => {
         <main className="relative w-[1440px] h-[813.69px] mx-auto">
           <img
             className="absolute top-8 left-0 w-[1056px] h-[438px]"
-            alt="Frame"
+            alt="maternity photoshoot in Hyderabad with creative studio backdrop"
             src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame21.jpg`}
           />
           {/* 
@@ -67,6 +70,7 @@ export const MaternityShoot = (): JSX.Element => {
           </section>
 
           <div
+          aria-label="expecting mother posing for maternity photoshoot at Shooting Zone Hyderabad"
             className="absolute top-[299px] left-[1069px] w-[214px] h-[249px] bg-cover"
             style={{
               backgroundImage: `url(${
@@ -87,6 +91,7 @@ export const MaternityShoot = (): JSX.Element => {
           />
 
           <div
+          aria-label="maternity photoshoot in Hyderabad with creative studio backdrop"
             className="absolute top-8 left-[1069px] w-[214px] h-[249px] rounded-[0px_600px_0px_0px] bg-cover"
             style={{
               backgroundImage: `url(${
@@ -115,12 +120,15 @@ export const MaternityShoot = (): JSX.Element => {
           </div>
 
           {/* MATERNITY - Komorebi Font */}
-          <h1
+          <h2
             className=" pl-20 absolute top-[506px] flex justify-start  font-normal text-black text-[140px] text-center tracking-[30px] leading-[normal] whitespace-nowrap"
             style={{ fontFamily: "'Komorebi', sans-serif" }}
+            onClick={() => {
+              navigate("/maternityshootmenu");
+            }}
           >
             {title}
-          </h1>
+          </h2>
         </main>
       </div>
 
@@ -132,6 +140,9 @@ export const MaternityShoot = (): JSX.Element => {
             <span
               className="font-normal text-black text-[56px] tracking-[12px] "
               style={{ fontFamily: "'Komorebi', sans-serif" }}
+              onClick={() => {
+                navigate("/maternityshootmenu");
+              }}
             >
               {title}
             </span>
@@ -153,7 +164,9 @@ export const MaternityShoot = (): JSX.Element => {
             <div
               className="absolute top-[14px] left-[69px] w-[180px] h-[220px]"
               style={{
-                backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/ed_1.png)`,
+                backgroundImage: `url(${
+                  import.meta.env.VITE_IMAGE_BASE_URL
+                }/ed_1.png)`,
                 backgroundSize: "contain",
                 backgroundRepeat: "no-repeat",
                 backgroundPosition: "center",
@@ -164,7 +177,9 @@ export const MaternityShoot = (): JSX.Element => {
             <div
               className="absolute top-[20px] left-[200px] w-[106px] h-[125px] rounded-tr-[600px] overflow-hidden"
               style={{
-                backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/frame-25.png)`,
+                backgroundImage: `url(${
+                  import.meta.env.VITE_IMAGE_BASE_URL
+                }/frame-25.png)`,
                 backgroundSize: "cover",
                 backgroundRepeat: "no-repeat",
                 backgroundPosition: "center",
@@ -173,9 +188,12 @@ export const MaternityShoot = (): JSX.Element => {
 
             {/* Tail of 9 - middle */}
             <div
+            aria-label="expecting mother posing for maternity photoshoot at Shooting Zone Hyderabad"
               className="absolute top-[150px] left-[200px] w-[106px] h-[125px]"
               style={{
-                backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/frame-24.png)`,
+                backgroundImage: `url(${
+                  import.meta.env.VITE_IMAGE_BASE_URL
+                }/frame-24.png)`,
                 backgroundSize: "cover",
                 backgroundRepeat: "no-repeat",
                 backgroundPosition: "center",
@@ -186,7 +204,9 @@ export const MaternityShoot = (): JSX.Element => {
             <div
               className="absolute top-[270px] left-[200px] w-[106px] h-[125px] rounded-br-[600px] overflow-hidden"
               style={{
-                backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/frame-26.png)`,
+                backgroundImage: `url(${
+                  import.meta.env.VITE_IMAGE_BASE_URL
+                }/frame-26.png)`,
                 backgroundSize: "cover",
                 backgroundRepeat: "no-repeat",
                 backgroundPosition: "center",
@@ -219,6 +239,12 @@ export const MaternityShoot = (): JSX.Element => {
           <div className="w-full h-16 bg-[#d9d9d9]" />
         </div>
       </div>
+      <span className="sr-only">
+        Our maternity photoshoots in Hyderabad focus on elegant, timeless
+        portraits of you and your bump. Choose from indoor studio sets or simple
+        classic backdrops, with styling guidance to make you feel confident and
+        comfortable.
+      </span>
     </div>
   );
 };

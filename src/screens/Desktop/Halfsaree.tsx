@@ -16,17 +16,17 @@ export const HalfSaree = (): JSX.Element => {
         <div className="hidden md:block w-full h-[814px] relative">
           <img
             className="absolute top-0 left-0 w-full md:w-[434px] h-[300px] md:h-[814px] object-cover"
-            alt="Portrait"
+            alt="half saree ceremony photoshoot with traditional South Indian attire"
             src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame-40.png`}
           />
 
           <div className="absolute bottom-4 md:top-[693px] left-28 md:left-[437px] md:w-[1003px] md:h-[171px] flex justify-center md:justify-start z-10">
-            <h1
+            <h2
               className="w-full ml-[40px] md:w-[695px] md:ml-[236px] font-light text-[#fefefe] text-[32px] md:text-[58px] tracking-[0] leading-tight md:leading-[normal] text-center md:text-left"
               style={{ fontStyle: "normal", fontWeight: 100 }}
             >
               {title}
-            </h1>
+            </h2>
           </div>
 
           <div className="absolute top-[100px] md:top-[625px] left-[250px] w-full md:w-[1191px] h-[100px] md:h-[187px] bg-[#908b83] opacity-70"></div>
@@ -34,7 +34,7 @@ export const HalfSaree = (): JSX.Element => {
           <div className="absolute top-[250px] md:top-0 left-0 md:left-[249px] w-full md:w-[1191px] h-[400px] md:h-[639px] overflow-hidden">
             <img
               className="w-full h-full object-cover"
-              alt="Ceremony"
+              alt="bridal style hair and jewellery captured in studio ceremony photoshoot"
               src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame-42.png`}
             />
 
@@ -60,7 +60,7 @@ export const HalfSaree = (): JSX.Element => {
             {/* Main Ceremony Image */}
             <img
               src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame-42.png`}
-              alt="Ceremony"
+              alt="bridal style hair and jewellery captured in studio ceremony photoshoot"
               className="w-full h-[300px] object-cover"
             />
 
@@ -68,8 +68,8 @@ export const HalfSaree = (): JSX.Element => {
             <div className="grid grid-cols-2 w-full  mt-6">
               {/* Left Large Image */}
               <img
+                alt="half saree ceremony photoshoot with traditional South Indian attire"
                 src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame-40.png`}
-                alt="Portrait"
                 className="w-full h-full object-cover"
               />
 
@@ -88,9 +88,9 @@ export const HalfSaree = (): JSX.Element => {
               </div>
             </div>
             <div className="mt-6 bg-[#bfbdbd] text-black text-bold py-2 rounded-sm w-[90%] text-center">
-              <h1 className="text-md font-light tracking-wide whitespace-nowrap overflow-hidden ">
+              <h2 className="text-md font-light tracking-wide whitespace-nowrap overflow-hidden ">
                 {title}
-              </h1>
+              </h2>
             </div>
           </div>
 

@@ -51,9 +51,9 @@
 
 //       <div className="lg:hidden flex flex-col min-h-screen p-4">
 //         <div className="text-center mb-8">
-//           <h1 className="[font-family:'Lalezar',Helvetica] font-normal text-[#ebe9e8] text-6xl sm:text-7xl md:text-8xl tracking-[0] leading-tight mb-2">
+//           <h2 className="[font-family:'Lalezar',Helvetica] font-normal text-[#ebe9e8] text-6xl sm:text-7xl md:text-8xl tracking-[0] leading-tight mb-2">
 //             MODEL
-//           </h1>
+//           </h2>
 //           <div className="bg-[#ebe9e8] py-4 px-6 inline-block">
 //             <span className="[font-family:'Lalezar',Helvetica] font-normal text-black text-4xl sm:text-5xl md:text-6xl tracking-[0]">
 //               PHOTO
@@ -106,11 +106,11 @@ import { useContent } from "../../hooks/useContent";
 import { raw } from "express";
 
 export const ModelPhotoShoot = (): JSX.Element => {
-   const { getSection } = useContent();
-        const modelSection = getSection("model_shoot");
-        const rawTitle = modelSection?.title;
-        const rawDescription = modelSection?.description;
-        const rawContent = modelSection?.content;
+  const { getSection } = useContent();
+  const modelSection = getSection("model_shoot");
+  const rawTitle = modelSection?.title;
+  const rawDescription = modelSection?.description;
+  const rawContent = modelSection?.content;
   return (
     <div
       className="
@@ -136,7 +136,7 @@ export const ModelPhotoShoot = (): JSX.Element => {
           />
           <img
             className="absolute top-[504px] left-[816px] w-[333px] h-[208px] object-cover"
-            alt="Model photo"
+            alt="female model portfolio photoshoot in Hyderabad studio"
             src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame-47.jpg`}
           />
           <div className="absolute top-[674px] right-[75px] w-[560px] [font-family:'impact',Helvetica] font-normal text-neutral-100 text-[120px] tracking-[0.5rem]">
@@ -147,7 +147,7 @@ export const ModelPhotoShoot = (): JSX.Element => {
           </div>
           <img
             className="absolute top-[181px] left-[370px] w-[446px] h-[531px] object-cover"
-            alt="Model photo"
+            alt="model posing in studio for professional portfolio photography"
             src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame-48.png`}
           />
           <div className="absolute top-[407px] left-0 w-[1149px] h-[98px] bg-[#ebe9e8]" />
@@ -170,13 +170,13 @@ export const ModelPhotoShoot = (): JSX.Element => {
         <div className="lg:hidden flex flex-col p-4 sm:p-6 md:p-8">
           {/* Header Section */}
           <div className="text-center mb-6 sm:mb-8 md:mb-12">
-            <h1 className="[font-family:'Lalezar',Helvetica] text-[#ebe9e8] text-5xl sm:text-6xl md:text-7xl mb-2">
+            <h2 className="[font-family:'Lalezar',Helvetica] text-[#ebe9e8] text-5xl sm:text-6xl md:text-7xl mb-2">
               {rawTitle || "MODEL"}
-            </h1>
+            </h2>
             <div className="bg-[#ebe9e8] py-3 sm:py-4 md:py-5 px-4 sm:px-6 md:px-8 inline-block mx-auto">
-              <span className="[font-family:'Lalezar',Helvetica] text-black text-3xl sm:text-4xl md:text-5xl">
-              {rawDescription || "PHOTO"}&nbsp;{rawContent || "SHOOT"}
-              </span>
+              <h2 className="[font-family:'Lalezar',Helvetica] text-black text-3xl sm:text-4xl md:text-5xl">
+                {rawDescription || "PHOTO"}&nbsp;{rawContent || "SHOOT"}
+              </h2>
             </div>
             {/* <h2 className="[font-family:'Lalezar',Helvetica] text-neutral-100 text-5xl sm:text-6xl md:text-7xl mt-2">
               {rawContent || "SHOOT"}
@@ -199,14 +199,16 @@ export const ModelPhotoShoot = (): JSX.Element => {
             <div className="w-full">
               <img
                 className="w-full h-64  md:h-80 object-cover"
+
                 src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame-48.png`}
                 style={{ objectPosition: "center 30%" }}
-                alt="Frame 48"
+                alt="model posing in studio for professional portfolio photography"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-5">
               <img
+              alt="female model portfolio photoshoot in Hyderabad studio"
                 className="w-full h-36 sm:h-40 md:h-48 object-cover"
                 src={`${import.meta.env.VITE_IMAGE_BASE_URL}/frame-47.jpg`}
               />
@@ -217,6 +219,13 @@ export const ModelPhotoShoot = (): JSX.Element => {
             </div>
           </div>
         </div>
+
+        <span className="sr-only">
+          Need portfolio images for modelling, acting or personal branding? We
+          offer clean studio lighting, multiple backdrops and direction on
+          posing, so your photos look professional and ready for agencies or
+          social media.
+        </span>
       </div>
     </div>
   );

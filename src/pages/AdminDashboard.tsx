@@ -436,10 +436,10 @@ export default function AdminDashboard() {
       const data = await response.json();
       
       // if (!data.authenticated) {
-      //   navigate('/admin/login');
+      //   navigate('/adminlogin');
       // }
     } catch (err) {
-      navigate('/admin/login');
+      navigate('/adminlogin');
     }
   };
 
@@ -469,7 +469,7 @@ export default function AdminDashboard() {
         method: 'POST',
         credentials: 'include',
       });
-      navigate('/admin/login');
+      navigate('/adminlogin');
     } catch (err) {
       console.error('Logout failed:', err);
     }

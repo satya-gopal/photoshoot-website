@@ -29,7 +29,7 @@ export default function AdminLogin() {
       const data = await response.json();
 
       if (response.ok) {
-        navigate('/admin/dashboard');
+        navigate('/admindashboard');
       } else {
         setError(data.error || 'Login failed');
       }

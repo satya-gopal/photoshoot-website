@@ -72,13 +72,13 @@ function MaternityShootMenu() {
           <div className="w-[480px] flex">
             {/* Left Section: Text */}
             <div className="flex-1 pl-3 bg-[#d3d4d6] flex flex-col justify-center">
-              <h1 className="text-[#97a08e] py-1 font-semibold tracking-wide leading-none text-[30px]">
+              <h2 className="text-[#97a08e] py-1 font-semibold tracking-wide leading-none text-[30px]">
                 MATERNITY
-              </h1>
+              </h2>
               <div className="h-[2px] bg-[#97a08e] w-full"></div>
-              <h1 className="py-1 pr-8 text-[#97a08e] font-semibold tracking-wide leading-none text-[30px]">
+              <h2 className="py-1 pr-8 text-[#97a08e] font-semibold tracking-wide leading-none text-[30px]">
                 SHOOTS
-              </h1>
+              </h2>
             </div>
 
             {/* Right Section: Image */}
@@ -182,13 +182,13 @@ function MaternityShootMenu() {
               <div className="inline-block bg-[#c8cdc3]">
                 <div className="flex w-[280px]">
                   <div className="flex-1 pl-3 bg-[#d3d4d6] flex flex-col justify-center">
-                    <h1 className="text-[#97a08e] py-1 font-bold tracking-wide leading-none text-xl">
+                    <h2 className="text-[#97a08e] py-1 font-bold tracking-wide leading-none text-xl">
                       MATERNITY
-                    </h1>
+                    </h2>
                     <div className="h-[2px] bg-[#97a08e] w-full"></div>
-                    <h1 className="py-1 pr-8 text-[#97a08e] font-bold tracking-wide leading-none text-xl">
+                    <h2 className="py-1 pr-8 text-[#97a08e] font-bold tracking-wide leading-none text-xl">
                       SHOOTS
-                    </h1>
+                    </h2>
                   </div>
                   <div className="w-[140px] h-[80px]">
                     <img

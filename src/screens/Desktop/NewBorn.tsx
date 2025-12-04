@@ -62,17 +62,17 @@ export const NewBorn = (): JSX.Element => {
         {/* 🖥️ Desktop / Tablet Layout */}
         <div className="hidden md:grid grid-cols-[70%_30%] items-center">
           <div className="w-full h-full">
-            <img src={`${import.meta.env.VITE_IMAGE_BASE_URL}/web.jpg`} alt="Main" className="w-full h-full" />
+            <img src={`${import.meta.env.VITE_IMAGE_BASE_URL}/web.jpg`} alt="newborn baby photoshoot framed as wall art in Hyderabad studio" className="w-full h-full" />
           </div>
           <div className="flex flex-col">
             <img
               src={`${import.meta.env.VITE_IMAGE_BASE_URL}/shoes1.jpg`}
-              alt="Shoes"
+              alt="parents holding newborn baby during indoor photoshoot in Hyderabad"
               className="w-full h-auto object-cover"
             />
             <img
               src={`${import.meta.env.VITE_IMAGE_BASE_URL}/group-3-2.jpg`}
-              alt="Group"
+              alt="new born baby with decorative props during photoshoot in Hyderabad studio"
               className="w-full h-auto object-cover"
             />
           </div>
@@ -88,18 +88,18 @@ export const NewBorn = (): JSX.Element => {
               <div className="h-32 "></div> {/* adjust height as needed */}
               <img
                 src={`${import.meta.env.VITE_IMAGE_BASE_URL}/web.jpg`}
-                alt="Main"
+                alt="newborn baby photoshoot framed as wall art in Hyderabad studio"
                 className="w-full  h-auto object-cover"
               />
             </div>
             <img
               src={`${import.meta.env.VITE_IMAGE_BASE_URL}/group-3-1 [photoutils.com] (1).jpg`}
-              alt="Shoes"
+              alt="parents holding newborn baby during indoor photoshoot in Hyderabad"
               className="w-full px-6 bg-white h-auto object-cover rounded-0 "
             />
             <img
               src={`${import.meta.env.VITE_IMAGE_BASE_URL}/group-3-2.jpg`}
-              alt="Group"
+              alt="new born baby with decorative props during photoshoot in Hyderabad studio"
               className="w-full   h-auto object-cover rounded-0"
             />
           </div>

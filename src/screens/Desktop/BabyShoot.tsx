@@ -11,11 +11,11 @@
 
 //         <section className="flex flex-col flex-1">
 //           <div className="flex flex-1 items-center justify-center bg-[#f5d569]">
-//             <h1 className="[text-shadow:0px_4px_4px_#00000040] [-webkit-text-stroke:1px_#000000] [font-family:'Irish_Grover',Helvetica] font-normal text-[#ffde59] text-[120px] md:text-[150px] text-center tracking-[0] leading-[normal]">
+//             <h2 className="[text-shadow:0px_4px_4px_#00000040] [-webkit-text-stroke:1px_#000000] [font-family:'Irish_Grover',Helvetica] font-normal text-[#ffde59] text-[120px] md:text-[150px] text-center tracking-[0] leading-[normal]">
 //               BABY
 //               <br />
 //               SHOOT
-//             </h1>
+//             </h2>
 //           </div>
 
 //           <div className="flex flex-1">
@@ -55,10 +55,13 @@
 //
 import React from "react";
 import { useContent } from "../../hooks/useContent";
+import { useNavigate } from "react-router-dom";
 
 export const formatText = (text: string) => text.replace(/\/n/g, "\n");
 
 export const BabyShoot = (): JSX.Element => {
+  const navigate = useNavigate();
+
   const { getSection } = useContent();
   const babyshootSection = getSection("babyshoot");
   const rawTitle = babyshootSection?.title || `BABY/nSHOOTS`;
@@ -91,6 +94,7 @@ export const BabyShoot = (): JSX.Element => {
 
           {/* Right Frame Image */}
           <div
+            aria-label="baby photoshoot in Hyderabad with playful themed studio sets"
             className="hidden xl:block absolute top-[-35px] left-[1122px] w-[314px] h-[814px] bg-cover bg-[50%_50%]"
             style={{
               backgroundImage: `url(${
@@ -101,20 +105,26 @@ export const BabyShoot = (): JSX.Element => {
 
           {/* Main Content Section */}
           <div
+          aria-label="smiling baby during studio photoshoot with props at Shooting Zone Hyderabad"
             className="absolute top-[-63px] inset-0 flex flex-col items-center justify-center gap-10 overflow-hidden bg-cover bg-center z-10"
             style={{
-              backgroundImage: `url(${import.meta.env.VITE_IMAGE_BASE_URL}/frame-23.png)`,
+              backgroundImage: `url(${
+                import.meta.env.VITE_IMAGE_BASE_URL
+              }/frame-23.png)`,
             }}
           >
-            <h1
+            <h2
               className="whitespace-pre-line font-semibold text-[#ffde59] text-[100px] md:text-[150px] text-center leading-[normal] pl-[150px] pb-10"
               style={{
                 fontFamily: "'ITC Bauhaus', Helvetica",
                 textShadow: "3px 3px 8px rgba(0, 0, 0, 0.3)", // x, y, blur, color
               }}
+              onClick={() => {
+                navigate("/babyshootmenu");
+              }}
             >
               {title}
-            </h1>
+            </h2>
 
             <p
               className=" whitespace-pre-line max-w-[700px] [font-family:'BDSans',Helvetica] text-[#545454] font-normal text-black text-2xl md:text-5xl text-center tracking-[5px] leading-[1.2] pl-[170px] pt-10 "
@@ -145,15 +155,18 @@ export const BabyShoot = (): JSX.Element => {
 
           {/* Text Content */}
           <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-2 pt-26">
-            <h1
+            <h2
               className="whitespace-pre-line text-[#ffde59] text-[46px] leading-[0.85] font-bold text-center mb-10 "
               style={{
                 fontFamily: "'ITC Bauhaus', Helvetica",
                 textShadow: "3px 3px 8px rgba(0, 0, 0, 0.3)", // x, y, blur, color
               }}
+              onClick={() => {
+                navigate("/babyshootmenu");
+              }}
             >
               {title}
-            </h1>
+            </h2>
             <p
               className="whitespace-pre-line text-[#fff15c] text-[14px] font-bold text-center tracking-[4px] leading-[1.8] opacity-90"
               style={{ fontFamily: "'BDSans', Helvetica" }}
@@ -164,10 +177,12 @@ export const BabyShoot = (): JSX.Element => {
 
           {/* Bottom Baby Chef Image */}
           <div
+          aria-label="smiling baby during studio photoshoot with props at Shooting Zone Hyderabad"
             className="z-40 absolute bottom-0 left-0 w-full h-[30%] bg-cover"
             style={{
               backgroundImage: `url(${
-                import.meta.env.VITE_IMAGE_BASE_URL}/frame-2322.png)`,
+                import.meta.env.VITE_IMAGE_BASE_URL
+              }/frame-2322.png)`,
               backgroundPosition: "65% center",
             }}
           />
@@ -178,6 +193,7 @@ export const BabyShoot = (): JSX.Element => {
         {/* <div className="absolute top-0 left-[48%] w-[10%] h-full bg-gradient-to-b from-bg-[#ffde59] via-[#c4ba7d] to-[#b5a157] z-20" /> */}
         {/* Right Side - Large Baby Portrait */}
         <div
+        aria-label="baby photoshoot in Hyderabad with playful themed studio sets"
           className="w-[42%] h-full bg-cover grayscale-[30%]"
           style={{
             backgroundImage: `url(${
@@ -187,6 +203,13 @@ export const BabyShoot = (): JSX.Element => {
           }}
         />
       </div>
+
+      <span className="sr-only">
+        From newborn to first birthday, we create soft, playful baby photoshoot
+        concepts with safe props and cosy sets. Parents can relax while we
+        capture natural smiles, tiny details and family moments you’ll treasure
+        for years.
+      </span>
     </div>
   );
 };
